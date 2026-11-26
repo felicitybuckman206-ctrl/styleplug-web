@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StylePlug ✧</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #060b20;
+  color: #e4ebff;
+  min-height: 100vh;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #dce8ff;
+  text-shadow: 0 0 10px #709aff;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.8) rotate(-10deg);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(10deg);
+  }
+}
+
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px 5%;
+  background: #0b1530f5;
+  border-bottom: 1px solid #40598b;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  font-style: italic;
+  color: #c5d9ff;
+  text-shadow: 0 0 15px #709aff;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  background: #17294e;
+  color: #e4ebff;
+  border: 1px solid #40598b;
+  padding: 12px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #36578d;
+  box-shadow: 0 0 15px #709aff;
+}
+
+button.active {
+  background: #b9d2ff;
+  color: #09132c;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 30px 5%;
+  padding: 60px 35px;
+  border: 1px solid #526b9e;
+  border-radius: 30px;
+  background: linear-gradient(
+    120deg, #101a38, #253e76, #111830
+  );
+  box-shadow: 0 0 30px #709aff25;
+}
+
+.hero h1 {
+  position: relative;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 65px);
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+.hero p {
+  position: relative;
+  color: #c4d5f7;
+}
+
+.hero button {
+  position: relative;
+  background: #b9d2ff;
+  color: #09132c;
+  font-weight: bold;
+}
+
+.swirl {
+  position: absolute;
+  width: 500px;
+  height: 180px;
+  right: -100px;
+  top: 60px;
+  border: 2px solid #a7c4ff70;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  box-shadow:
+    0 0 0 18px #a7c4ff15,
+    0 0 0 36px #a7c4ff15,
+    0 0 0 54px #a7c4ff10,
+    0 0 30px #88aaff40;
+}
+
+.sparkles {
+  position: absolute;
+  right: 10%;
+  top: 20px;
+  font-size: 65px;
+  color: #d6e4ff;
+  text-shadow: 0 0 20px #92baff;
+}
+
+.search-area {
+  margin: 25px 5%;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #40598b;
+  border-radius: 15px;
+  background: #111d38;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9eafd1;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 5%;
+}
+
+.section-title {
+  margin: 30px 5% 20px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.gallery {
+  columns: 4 220px;
+  column-gap: 18px;
+  margin: 20px 5%;
+}
+
+.card {
+  display: inline-block;
+  width: 100%;
+  background: #111c37;
+  border: 1px solid #40598b;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  break-inside: avoid;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px #709aff50;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card h3 {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  color: #aebfdf;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  font-size: 12px;
+  color: #aac6ff;
+  letter-spacing: 1px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px;
+  color: #b9d2ff;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #111d38;
+  border: 1px solid #526b9e;
+  padding: 25px;
+  border-radius: 25px;
+  width: 450px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 40px #709aff50;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  margin: 8px 0 15px;
+}
+
+.preview {
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 15px;
+  display: none;
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  padding: 5px 12px;
+}
+
+footer {
+  text-align: center;
+  color: #a3b9e5;
+  padding: 40px 15px;
+}
+
+@media(max-width: 600px) {
+  .gallery {
+    columns: 2 140px;
+  }
+
+  header {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 35px 20px;
+  }
+
+  button {
+    padding: 10px 12px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+
+<header>
+
+  <div class="logo">✧ StylePlug.</div>
+
+  <nav>
+
+    <button onclick="changePage('explore')">
+      ✦ Explore
+    </button>
+
+    <button onclick="changePage('saved')">
+      ♡ Saved
+    </button>
+
+    <button onclick="changePage('closet')">
+      My Closet
+    </button>
+
+    <button onclick="openUpload()">
+      + Upload
+    </button>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="swirl"></div>
+
+  <div class="sparkles">✧ ☆ ✦</div>
+
+  <p>✦ YOUR DAILY DOSE OF STYLE ✦</p>
+
+  <h1>Find your next<br>favorite fit.</h1>
+
+  <p>
+    Discover your aesthetic.
+    Create outfits. Express yourself.
+  </p>
+
+  <button onclick="openUpload()">
+    + Share your outfit
+  </button>
+
+</section>
+
+<div class="search-area">
+
+  <input
+    id="search"
+    aria-label="Search outfits"
+    placeholder="✧ Search outfits, aesthetics and more..."
+    oninput="renderPosts()"
+  >
+
+</div>
+
+<div class="categories" id="categories"></div>
+
+<h2 class="section-title" id="pageTitle">
+  ✧ Explore your style
+</h2>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="empty" id="empty"></div>
+
+</main>
+
+<div class="modal" id="uploadModal">
+
+  <div class="modal-content">
+
+    <button class="close" onclick="closeUpload()">
+      ×
+    </button>
+
+    <h2>✧ Create a post</h2>
+
+    <form id="uploadForm">
+
+      <label for="photo">Upload a clothing picture</label>
+
+      <input
+        type="file"
+        id="photo"
+        accept="image/jpeg,image/png,image/webp"
+        required
+      >
+
+      <img
+        id="preview"
+        class="preview"
+        alt="Outfit preview"
+      >
+
+      <label for="outfitName">Outfit name</label>
+
+      <input
+        id="outfitName"
+        placeholder="Give your outfit a name..."
+        maxlength="80"
+        required
+      >
+
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        placeholder="Describe your clothing idea..."
+        maxlength="500"
+        rows="4"
+      ></textarea>
+
+      <label for="category">Choose an aesthetic</label>
+
+      <select id="category"></select>
+
+      <p style="font-size:12px;color:#aebfdf">
+        Only upload pictures you have permission
+        to use. Avoid personal information.
+        Your outfits are saved on this browser.
+      </p>
+
+      <button type="submit">
+        ✦ Add outfit
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<footer>
+
+  ✧ STYLEPLUG ✧
+
+  <br><br>
+
+  Your style. Your universe.
+
+  <br><br>
+
+  © 2026 StylePlug
+
+</footer>
+
+<script>
+
+// ACTUAL STAR SHAPES
+
+const starShapes = ["✦", "✧", "★", "☆"];
+
+for (let i = 0; i < 100; i++) {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+
+  star.textContent = starShapes[
+    Math.floor(Math.random() * starShapes.length)
+  ];
+
+  star.style.left = Math.random() * 98 + "%";
+
+  star.style.top = Math.random() * 98 + "%";
+
+  star.style.fontSize =
+    Math.random() * 22 + 8 + "px";
+
+  star.style.animationDelay =
+    Math.random() * 5 + "s";
+
+  star.style.animationDuration =
+    Math.random() * 4 + 2 + "s";
+
+  document.getElementById("stars")
+    .appendChild(star);
+
+}
+
+// CLOTHING CATEGORIES
+
+const categories = [
+
+  "All",
+  "Y2K",
+  "Streetwear",
+  "Grunge",
+  "Vintage",
+  "Coquette",
+  "Casual",
+  "Alternative",
+  "Preppy",
+  "Goth",
+  "Accessories",
+  "Shoes",
+  "Nails",
+  "Hairstyles"
+
+];
+
+let currentPage = "explore";
+
+let currentCategory = "All";
+
+let uploadedImage = "";
+
+let imageVersion = 0;
+
+function loadData(key) {
+
+  try {
+
+    const data = JSON.parse(localStorage.getItem(key));
+
+    return Array.isArray(data) ? data : [];
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+let posts = loadData("styleplugPosts");
+
+let saved = loadData("styleplugSaved");
+
+function storeData() {
+
+  try {
+
+    localStorage.setItem(
+      "styleplugPosts",
+      JSON.stringify(posts)
+    );
+
+    localStorage.setItem(
+      "styleplugSaved",
+      JSON.stringify(saved)
+    );
+
+    return true;
+
+  } catch {
+
+    alert("Browser storage is full or unavailable.");
+
+    return false;
+
+  }
+
+}
+
+// DISPLAY CATEGORIES
+
+function renderCategories() {
+
+  const container =
+    document.getElementById("categories");
+
+  container.replaceChildren();
+
+  categories.forEach(category => {
+
+    const button =
+      document.createElement("button");
+
+    button.textContent = category;
+
+    if (category === currentCategory) {
+
+      button.className = "active";
+
+    }
+
+    button.onclick = () => {
+
+      currentCategory = category;
+
+      renderCategories();
+
+      renderPosts();
+
+    };
+
+    container.appendChild(button);
+
+  });
+
+}
+
+categories.slice(1).forEach(category => {
+
+  const option = document.createElement("option");
+
+  option.value = category;
+
+  option.textContent = category;
+
+  document.getElementById("category")
+    .appendChild(option);
+
+});
+
+// OPEN AND CLOSE UPLOAD WINDOW
+
+function openUpload() {
+
+  document.getElementById("uploadModal")
+    .style.display = "flex";
+
+}
+
+function closeUpload() {
+
+  document.getElementById("uploadModal")
+    .style.display = "none";
+
+}
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+
+    closeUpload();
+
+  }
+
+});
+
+// UPLOAD CLOTHING PICTURES
+
+document.getElementById("photo")
+.addEventListener("change", async function() {
+
+  const version = ++imageVersion;
+
+  uploadedImage = "";
+
+  const preview =
+    document.getElementById("preview");
+
+  preview.style.display = "none";
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  try {
+
+    const bitmap = await createImageBitmap(file);
+
+    const canvas = document.createElement("canvas");
+
+    const scale = Math.min(
+      1,
+      900 / Math.max(bitmap.width, bitmap.height)
+    );
+
+    canvas.width =
+      Math.max(1, Math.round(bitmap.width * scale));
+
+    canvas.height =
+      Math.max(1, Math.round(bitmap.height * scale));
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.fillRect(
+      0, 0, canvas.width, canvas.height
+    );
+
+    ctx.drawImage(
+      bitmap, 0, 0, canvas.width, canvas.height
+    );
+
+    bitmap.close();
+
+    if (version !== imageVersion) return;
+
+    uploadedImage =
+      canvas.toDataURL("image/jpeg", 0.75);
+
+    preview.src = uploadedImage;
+
+    preview.style.display = "block";
+
+  } catch {
+
+    alert("Please choose a valid clothing picture.");
+
+  }
+
+});
+
+// CREATE A NEW POST
+
+document.getElementById("uploadForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  if (!uploadedImage) {
+
+    alert("Please choose a picture and wait for its preview.");
+
+    return;
+
+  }
+
+  const post = {
+
+    id: Date.now().toString(),
+
+    image: uploadedImage,
+
+    name: document.getElementById("outfitName")
+      .value.trim(),
+
+    description: document.getElementById("description")
+      .value.trim(),
+
+    category: document.getElementById("category")
+      .value
+
+  };
+
+  if (!post.name) return;
+
+  posts.unshift(post);
+
+  if (!storeData()) {
+
+    posts.shift();
+
+    return;
+
+  }
+
+  this.reset();
+
+  uploadedImage = "";
+
+  document.getElementById("preview")
+    .style.display = "none";
+
+  closeUpload();
+
+  changePage("explore");
+
+});
+
+// SAVE FAVORITE OUTFITS
+
+function toggleSave(id) {
+
+  const previous = [...saved];
+
+  if (saved.includes(id)) {
+
+    saved = saved.filter(item => item !== id);
+
+  } else {
+
+    saved.push(id);
+
+  }
+
+  if (!storeData()) saved = previous;
+
+  renderPosts();
+
+}
+
+// DELETE CLOTHING IDEAS
+
+function deletePost(id) {
+
+  if (!confirm("Delete this clothing idea?")) return;
+
+  const previousPosts = [...posts];
+
+  const previousSaved = [...saved];
+
+  posts = posts.filter(post => post.id !== id);
+
+  saved = saved.filter(item => item !== id);
+
+  if (!storeData()) {
+
+    posts = previousPosts;
+
+    saved = previousSaved;
+
+  }
+
+  renderPosts();
+
+}
+
+// NAVIGATION
+
+function changePage(page) {
+
+  currentPage = page;
+
+  currentCategory = "All";
+
+  document.getElementById("search").value = "";
+
+  const titles = {
+
+    explore: "✧ Explore your style",
+
+    saved: "♡ Your saved outfits",
+
+    closet: "✦ My Closet"
+
+  };
+
+  document.getElementById("pageTitle")
+    .textContent = titles[page];
+
+  renderCategories();
+
+  renderPosts();
+
+}
+
+// DISPLAY CLOTHING POSTS
+
+function renderPosts() {
+
+  const gallery =
+    document.getElementById("gallery");
+
+  const search =
+    document.getElementById("search")
+    .value.toLowerCase();
+
+  gallery.replaceChildren();
+
+  const filtered = posts.filter(post => {
+
+    const matchesSearch = (
+
+      post.name + " " +
+      post.description + " " +
+      post.category
+
+    ).toLowerCase().includes(search);
+
+    const matchesCategory =
+
+      currentCategory === "All" ||
+
+      post.category === currentCategory;
+
+    const matchesPage =
+
+      currentPage !== "saved" ||
+
+      saved.includes(post.id);
+
+    return matchesSearch &&
+      matchesCategory &&
+      matchesPage;
+
+  });
+
+  document.getElementById("empty").textContent =
+
+    filtered.length === 0
+
+    ? "✧ No outfits here yet. Upload a clothing idea to get started!"
+
+    : "";
+
+  filtered.forEach(post => {
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    const img = document.createElement("img");
+
+    img.src = post.image;
+
+    img.alt = post.name;
+
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+
+    info.className = "card-info";
+
+    const tag = document.createElement("div");
+
+    tag.className = "tag";
+
+    tag.textContent = "✧ " + post.category;
+
+    const title = document.createElement("h3");
+
+    title.textContent = post.name;
+
+    const description = document.createElement("p");
+
+    description.textContent = post.description;
+
+    const actions = document.createElement("div");
+
+    actions.className = "card-actions";
+
+    const saveButton = document.createElement("button");
+
+    saveButton.textContent = saved.includes(post.id)
+
+      ? "♥ Saved"
+
+      : "♡ Save";
+
+    saveButton.onclick = () => toggleSave(post.id);
+
+    actions.appendChild(saveButton);
+
+    if (currentPage === "closet") {
+
+      const deleteButton =
+        document.createElement("button");
+
+      deleteButton.textContent = "Delete";
+
+      deleteButton.onclick =
+        () => deletePost(post.id);
+
+      actions.appendChild(deleteButton);
+
+    }
+
+    info.append(tag, title, description, actions);
+
+    card.append(img, info);
+
+    gallery.appendChild(card);
+
+  });
+
+}
+
+renderCategories();
+
+renderPosts();
+
+</script>
+
+</body>
+</html>
